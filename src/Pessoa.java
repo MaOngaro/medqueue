@@ -23,7 +23,7 @@ public abstract class Pessoa {
         if (idade >= 0) {
             this.idade = idade;
         } else {
-            System.out.println("Idade inválida.");
+            throw new IllegalArgumentException("Idade inválida.");
         }
     }
 }

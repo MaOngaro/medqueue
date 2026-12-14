@@ -26,37 +26,51 @@ public class App {
                     System.out.print("Digite o CPF do paciente: ");
                     String cpfN = scanner.nextLine();
 
-                    System.out.print("Digite a idade do paciente: ");
-                    int idadeN = scanner.nextInt();
-                    scanner.nextLine();
+                    int idadeN = -1;
 
-                    PacienteNormal paciente = new PacienteNormal(nomeN, cpfN, idadeN);
+                    //Laço criado para apresentar a mensagem de erro caso o usuário digite idade negativa.
+                    while (idadeN < 0) {
+                        System.out.print("Digite a idade do paciente: ");
+                        idadeN = scanner.nextInt();
+                        scanner.nextLine();
 
-                    triagem.addNormal(paciente);
-
-                    System.out.printf("Paciente %s (CPF: %s) cadastrado com sucesso.\n", nomeN, cpfN);
+                        try {
+                            PacienteNormal paciente = new PacienteNormal(nomeN, cpfN, idadeN);
+                            triagem.addNormal(paciente);
+                            System.out.printf("Paciente %s (CPF: %s) cadastrado com sucesso.\n", nomeN, cpfN);
+                        }catch (IllegalArgumentException e){
+                            System.out.println(e.getMessage());
+                        }
+                    }
 
                     break;
 
                 case 2:
+                    System.out.print("Digite o tipo de prioridade (ex: idoso, gestante, PCD): ");
+                    String tipoP = scanner.nextLine();
+                    
                     System.out.print("Digite o nome do paciente: ");
                     String nomeP = scanner.nextLine();
 
                     System.out.print("Digite o CPF do paciente: ");
                     String cpfP = scanner.nextLine();
 
-                    System.out.print("Digite a idade do paciente: ");
-                    int idadeP = scanner.nextInt();
-                    scanner.nextLine();
+                    int idadeP = -1;
 
-                    System.out.print("Digite o tipo de prioridade (ex: idoso, gestante, PCD): ");
-                    String tipoP = scanner.nextLine();
+                    //Laço criado para apresentar a mensagem de erro caso o usuário digite idade negativa.
+                    while (idadeP < 0) {
+                        System.out.print("Digite a idade do paciente: ");
+                        idadeP = scanner.nextInt();
+                        scanner.nextLine();
 
-                    PacientePrioritario pacienteP = new PacientePrioritario(nomeP, cpfP, idadeP, tipoP);
-
-                    triagem.addPrioritario(pacienteP);
-
-                    System.out.printf("Paciente Prioritario %s cadastrado com sucesso.\n", nomeP);
+                        try {
+                            PacientePrioritario pacienteP = new PacientePrioritario(nomeP, cpfP, idadeP, tipoP);
+                            triagem.addPrioritario(pacienteP);
+                            System.out.printf("Paciente Prioritario %s cadastrado com sucesso.\n", nomeP);
+                        }catch (IllegalArgumentException e){
+                            System.out.println(e.getMessage());
+                        }
+                    }
 
                     break;
 
