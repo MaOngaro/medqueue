@@ -1,3 +1,4 @@
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class App {
@@ -15,8 +16,14 @@ public class App {
             System.out.println("4 - Sair");
             System.out.print("Escolha uma opção: ");
 
-            opcao = scanner.nextInt();
-            scanner.nextLine();
+            try {
+                opcao = scanner.nextInt();
+                scanner.nextLine();
+            }catch (InputMismatchException e) {
+                System.out.println("Digite um número.");
+                scanner.nextLine();
+                continue;
+            }
 
             switch (opcao) {
                 case 1:
