@@ -38,15 +38,19 @@ public class App {
                     //Laço criado para apresentar a mensagem de erro caso o usuário digite idade negativa.
                     while (idadeN < 0) {
                         System.out.print("Digite a idade do paciente: ");
-                        idadeN = scanner.nextInt();
-                        scanner.nextLine();
-
+                        
                         try {
+                            idadeN = scanner.nextInt();
+                            scanner.nextLine();
+                            
                             PacienteNormal paciente = new PacienteNormal(nomeN, cpfN, idadeN);
                             triagem.addNormal(paciente);
                             System.out.printf("Paciente %s (CPF: %s) cadastrado com sucesso.\n", nomeN, cpfN);
                         }catch (IllegalArgumentException e){
                             System.out.println(e.getMessage());
+                        }catch (InputMismatchException e) {
+                            System.out.println("Digite um número.");
+                            scanner.nextLine();
                         }
                     }
 
@@ -67,15 +71,19 @@ public class App {
                     //Laço criado para apresentar a mensagem de erro caso o usuário digite idade negativa.
                     while (idadeP < 0) {
                         System.out.print("Digite a idade do paciente: ");
-                        idadeP = scanner.nextInt();
-                        scanner.nextLine();
-
+                        
                         try {
+                            idadeP = scanner.nextInt();
+                            scanner.nextLine();
+
                             PacientePrioritario pacienteP = new PacientePrioritario(nomeP, cpfP, idadeP, tipoP);
                             triagem.addPrioritario(pacienteP);
                             System.out.printf("Paciente Prioritario %s cadastrado com sucesso.\n", nomeP);
-                        }catch (IllegalArgumentException e){
+                        }catch (IllegalArgumentException e) {
                             System.out.println(e.getMessage());
+                        }catch (InputMismatchException e) {
+                            System.out.println("Digite um número.");
+                            scanner.nextLine();
                         }
                     }
 
