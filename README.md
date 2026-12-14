@@ -1,10 +1,10 @@
-# 🏥 MedQueue - Sistema de Triagem Hospitalar
+# MedQueue - Sistema de Triagem Hospitalar
 
 O **MedQueue** é uma aplicação Java desenvolvida para gerenciar filas de atendimento médico em ambientes hospitalares, aplicando conceitos essenciais de **Orientação a Objetos** e **Estruturas de Dados**.
 
 ---
 
-## 🎯 Funcionalidades
+## Funcionalidades
 
 - **Cadastro de Pacientes Comuns**: Inserção de pacientes na fila convencional.
 - **Triagem Prioritária**: Inserção de pacientes prioritários (Idosos, Gestantes, PCD) em fila separada.
@@ -13,7 +13,7 @@ O **MedQueue** é uma aplicação Java desenvolvida para gerenciar filas de aten
 
 ---
 
-## 🏛️ Arquitetura e Engenharia de Software
+## Arquitetura e Engenharia de Software
 
 - **`Pessoa`**: Classe abstrata base com atributos encapsulados (`nome`, `cpf`, `idade`).
 - **`PacienteNormal` e `PacientePrioritario`**: Subclasses concretas herdando de `Pessoa`.
@@ -22,7 +22,7 @@ O **MedQueue** é uma aplicação Java desenvolvida para gerenciar filas de aten
 
 ---
 
-## ⚡ Estrutura de Dados e Complexidade (Big-O)
+## Estrutura de Dados e Complexidade (Big-O)
 
 O projeto utiliza a política **FIFO (First In, First Out)** para garantir a ordem de chegada.
 
@@ -34,7 +34,7 @@ O projeto utiliza a política **FIFO (First In, First Out)** para garantir a ord
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias
 
 - **Linguagem**: Java (JDK 17+)
 - **IDE**: Visual Studio Code
