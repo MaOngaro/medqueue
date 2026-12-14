@@ -6,7 +6,7 @@ public abstract class Pessoa {
     public Pessoa(String nome, String cpf, int idade) {
         this.nome = nome;
         this.cpf = cpf;
-        this.idade = idade;
+        setIdade(idade);
     }
 
     public String getNome() {
