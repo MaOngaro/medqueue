@@ -33,27 +33,18 @@ public class App {
                     System.out.print("Digite o CPF do paciente: ");
                     String cpfN = scanner.nextLine();
 
-                    int idadeN = -1;
+                    while (true){
+                        int idadeN = lerInteiro(scanner, "Digite a idade do paciente: ");
 
-                    //Laço criado para apresentar a mensagem de erro caso o usuário digite idade negativa.
-                    while (idadeN < 0) {
-                        System.out.print("Digite a idade do paciente: ");
-                        
                         try {
-                            idadeN = scanner.nextInt();
-                            scanner.nextLine();
-                            
                             PacienteNormal paciente = new PacienteNormal(nomeN, cpfN, idadeN);
                             triagem.addNormal(paciente);
                             System.out.printf("Paciente %s (CPF: %s) cadastrado com sucesso.\n", nomeN, cpfN);
+                            break;
                         }catch (IllegalArgumentException e){
                             System.out.println(e.getMessage());
-                        }catch (InputMismatchException e) {
-                            System.out.println("Digite um número.");
-                            scanner.nextLine();
                         }
-                    }
-
+                    }       
                     break;
 
                 case 2:
@@ -66,27 +57,18 @@ public class App {
                     System.out.print("Digite o CPF do paciente: ");
                     String cpfP = scanner.nextLine();
 
-                    int idadeP = -1;
+                    while (true) {
+                        int idadeP = lerInteiro(scanner, "Digite a idade do paciente: ");
 
-                    //Laço criado para apresentar a mensagem de erro caso o usuário digite idade negativa.
-                    while (idadeP < 0) {
-                        System.out.print("Digite a idade do paciente: ");
-                        
                         try {
-                            idadeP = scanner.nextInt();
-                            scanner.nextLine();
-
                             PacientePrioritario pacienteP = new PacientePrioritario(nomeP, cpfP, idadeP, tipoP);
                             triagem.addPrioritario(pacienteP);
                             System.out.printf("Paciente Prioritario %s cadastrado com sucesso.\n", nomeP);
+                            break;
                         }catch (IllegalArgumentException e) {
                             System.out.println(e.getMessage());
-                        }catch (InputMismatchException e) {
-                            System.out.println("Digite um número.");
-                            scanner.nextLine();
                         }
                     }
-
                     break;
 
                 case 3:
@@ -109,5 +91,19 @@ public class App {
         }
 
         scanner.close();
+    }
+
+    public static int lerInteiro(Scanner scanner, String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            try {
+                int numero = scanner.nextInt();
+                scanner.nextLine();
+                return numero;
+            }catch (InputMismatchException e) {
+                System.out.println("Digite um número.");
+                scanner.nextLine();
+            }
+        }
     }
 }
