@@ -1,36 +1,44 @@
-# MedQueue - Sistema de Triagem Hospitalar
+# MedQueue - Simulador de Fila de Atendimento com Prioridade
 
-O **MedQueue** é uma aplicação Java desenvolvida para gerenciar filas de atendimento médico em ambientes hospitalares, aplicando conceitos essenciais de **Orientação a Objetos** e **Estruturas de Dados**.
+O **MedQueue** é uma aplicação Java de terminal que simula a fila de um atendimento médico, com pacientes comuns e prioritários. Foi desenvolvida como projeto de estudo para praticar **Orientação a Objetos**, **tratamento de exceções** e **Estruturas de Dados**.
 
 ---
 
 ## Funcionalidades
 
-- **Cadastro de Pacientes Comuns**: Inserção de pacientes na fila convencional.
-- **Triagem Prioritária**: Inserção de pacientes prioritários (Idosos, Gestantes, PCD) em fila separada.
-- **Chamada Inteligente**: Processamento de chamadas garantindo atendimento prioritário antes da fila comum.
-- **Menu Interativo**: Interface via terminal construída com `Scanner` e tratamento de buffer de entrada.
+- **Cadastro de pacientes comuns**: inserção na fila convencional.
+- **Cadastro de pacientes prioritários** (idosos, gestantes, PCD): inserção em fila separada.
+- **Chamada com prioridade**: a fila prioritária é sempre esvaziada antes da fila comum. Dentro de cada fila, vale a ordem de chegada.
+- **Menu interativo** no terminal, com leitura de entrada protegida: letras onde se espera número não derrubam o programa, e idade negativa é recusada com aviso.
 
 ---
 
-## Arquitetura e Engenharia de Software
+## Arquitetura
 
-- **`Pessoa`**: Classe abstrata base com atributos encapsulados (`nome`, `cpf`, `idade`).
-- **`PacienteNormal` e `PacientePrioritario`**: Subclasses concretas herdando de `Pessoa`.
-- **`FilaTriagem`**: Classe gerenciadora contendo duas estruturas `LinkedList` para a lógica de triagem.
-- **`App`**: Ponto de entrada da aplicação (`main`) com laço de repetição e menu interativo.
+- **`Pessoa`**: classe abstrata base, com atributos encapsulados (`nome`, `cpf`, `idade`). A idade é validada, inclusive na criação do objeto: valor negativo lança `IllegalArgumentException`.
+- **`PacienteNormal` e `PacientePrioritario`**: subclasses concretas de `Pessoa`. A prioritária guarda também o tipo de prioridade.
+- **`FilaTriagem`**: gerencia as duas filas, declaradas como `Queue` e implementadas com `LinkedList`. Quando não há ninguém para chamar, devolve `null`, e quem decide a mensagem é o `App`.
+- **`App`**: ponto de entrada (`main`), com o menu e os métodos auxiliares `exibirMenu` e `lerInteiro`.
 
 ---
 
 ## Estrutura de Dados e Complexidade (Big-O)
 
-O projeto utiliza a política **FIFO (First In, First Out)** para garantir a ordem de chegada.
+As filas seguem a política **FIFO (First In, First Out)**: quem chega primeiro é atendido primeiro.
 
-| Operação | Estrutura | Complexidade (Pior Caso) |
+| Operação | Estrutura | Complexidade (pior caso) |
 | :--- | :--- | :--- |
-| Enfileirar Paciente (`add`) | `LinkedList` | **O(1)** |
-| Desenfileirar Paciente (`poll`) | `LinkedList` | **O(1)** |
-| Verificação de Fila Vazia (`isEmpty`) | `LinkedList` | **O(1)** |
+| Enfileirar paciente (`add`) | `Queue` (`LinkedList`) | **O(1)** |
+| Desenfileirar paciente (`poll`) | `Queue` (`LinkedList`) | **O(1)** |
+| Verificar fila vazia (`isEmpty`) | `Queue` (`LinkedList`) | **O(1)** |
+
+---
+
+## Decisões de projeto e limitações
+
+- **Prioridade por categoria, não por gravidade clínica.** O projeto simula a prioridade garantida por lei (idosos, gestantes, PCD). Uma triagem hospitalar real classifica por gravidade, com protocolos próprios, e isso está fora do escopo.
+- **Risco de inanição.** Se pacientes prioritários chegarem sem parar, os comuns nunca são chamados. A regra atual é simples de propósito, e uma política que alterne as chamadas é uma melhoria possível.
+- **Dados em memória.** Nada é gravado em disco: ao encerrar o programa, as filas se perdem.
 
 ---
 
@@ -38,7 +46,10 @@ O projeto utiliza a política **FIFO (First In, First Out)** para garantir a ord
 
 - **Linguagem**: Java (JDK 17+)
 - **IDE**: Visual Studio Code
-- **Estruturas**: Java Collections Framework (`java.util.LinkedList`, `java.util.Scanner`)
+- **Estruturas de dados**: `Queue` e `LinkedList` (`java.util`)
+- **Entrada de dados**: `Scanner` (`java.util`)
+
+---
 
 ## Como rodar
 
@@ -69,7 +80,7 @@ java -cp bin App
 
 ## Exemplo de uso
 
-O exemplo abaixo cadastra um paciente comum e depois um prioritário. Na chamada, o prioritário é atendido primeiro, mesmo tendo chegado depois. (Os dados são fictícios e o menu, que reaparece a cada ação, foi omitido.)
+O exemplo cadastra um paciente comum e depois um prioritário. Na chamada, o prioritário é atendido primeiro, mesmo tendo chegado depois. Os dados são fictícios e o menu, que reaparece a cada ação, foi omitido.
 
 ```text
 Escolha uma opção: 1
