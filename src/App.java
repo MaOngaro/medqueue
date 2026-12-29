@@ -71,6 +71,8 @@ public class App {
                     Pessoa atendido = triagem.chamarProximo();
                     if (atendido != null) {
                         System.out.printf("Atendimento: chamando %s\n", atendido.getNome());
+                    }else {
+                        System.out.println("Fila vazia");
                     }
 
                     break;

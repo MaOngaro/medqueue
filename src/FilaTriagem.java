@@ -21,7 +21,6 @@ public class FilaTriagem {
         } else if (!filaNormal.isEmpty()) {
             return filaNormal.poll();
         }else {
-            System.out.print("Nenhum paciente aguardando na fila.");
             return null;
         }
     }
