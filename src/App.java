@@ -19,16 +19,7 @@ public class App {
 
         while (opcao != 4) {
             exibirMenu();
-            System.out.print("Escolha uma opção: ");
-
-            try {
-                opcao = scanner.nextInt();
-                scanner.nextLine();
-            }catch (InputMismatchException e) {
-                System.out.println("Digite um número.");
-                scanner.nextLine();
-                continue;
-            }
+            opcao = lerInteiro(scanner, "Escolha uma opção: ");
 
             switch (opcao) {
                 case 1:
