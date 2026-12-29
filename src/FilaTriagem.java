@@ -1,8 +1,9 @@
 import java.util.LinkedList;
+import java.util.Queue;
 
 public class FilaTriagem {
-    private LinkedList<PacienteNormal> filaNormal;
-    private LinkedList<PacientePrioritario> filaPrioritaria;
+    private Queue<PacienteNormal> filaNormal;
+    private Queue<PacientePrioritario> filaPrioritaria;
 
     public FilaTriagem() {
         this.filaNormal = new LinkedList<>();
