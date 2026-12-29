@@ -2,6 +2,15 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class App {
+
+    public static void exibirMenu() {
+        System.out.println("\n=== MEDQUEUE - SISTEMA DE TRIAGEM ===");
+        System.out.println("1 - Adicionar Paciente Normal");
+        System.out.println("2 - Adicionar Paciente Prioritário");
+        System.out.println("3 - Chamar Próximo Paciente");
+        System.out.println("4 - Sair");
+    }
+
     public static void main(String[] args) {
 
         Scanner scanner = new  Scanner(System.in);
@@ -9,11 +18,7 @@ public class App {
         int opcao = 0;
 
         while (opcao != 4) {
-            System.out.println("\n=== MEDQUEUE - SISTEMA DE TRIAGEM ===");
-            System.out.println("1 - Adicionar Paciente Normal");
-            System.out.println("2 - Adicionar Paciente Prioritário");
-            System.out.println("3 - Chamar Próximo Paciente");
-            System.out.println("4 - Sair");
+            exibirMenu();
             System.out.print("Escolha uma opção: ");
 
             try {
